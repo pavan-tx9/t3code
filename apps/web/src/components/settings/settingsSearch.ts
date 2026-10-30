@@ -1253,6 +1253,13 @@ const SETTINGS_SEARCH_ITEMS = [
     ],
   },
   {
+    id: "snap-shot-capture-area",
+    title: msg("Capture area"),
+    to: "/settings/snap-shot",
+    targetId: "snap-shot-enabled",
+    searchTerms: [msg("region selection crop partial screenshot")],
+  },
+  {
     id: "snap-shot-shortcut",
     title: msg("Capture shortcut"),
     to: "/settings/snap-shot",
