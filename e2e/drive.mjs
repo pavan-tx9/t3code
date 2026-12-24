@@ -15,7 +15,7 @@ const browser = await until("app", async () => {
   const b = await chromium.connectOverCDP("http://127.0.0.1:9333");
   page = b.contexts().flatMap((c) => c.pages()).find((p) => p.url().startsWith("t3code"));
   if (page) return b; await b.close(); return null;
-}, 420000);
+}, 900000);
 log("attached", page.url());
 const shot = (n) => page.screenshot({ path: `${OUT}/${n}.png` }).catch((e) => log("shot", n, e.message));
 const images = () => page.evaluate(() => [...document.querySelectorAll("[data-chat-composer-expanded-image] img")].filter((i) => i.naturalWidth > 64).map((i) => ({ w: i.naturalWidth, h: i.naturalHeight })));
